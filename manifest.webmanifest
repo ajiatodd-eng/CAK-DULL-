@@ -1,0 +1,14 @@
+{
+  "name": "Calculator Dagangan Warung Cak Dull",
+  "short_name": "Cak Dull",
+  "description": "Kalkulator pesanan dan kembalian Warung Cak Dull",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0F2A24",
+  "theme_color": "#0F2A24",
+  "orientation": "portrait",
+  "icons": [
+    {"src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+  ]
+}
