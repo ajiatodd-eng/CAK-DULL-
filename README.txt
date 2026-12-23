@@ -23,5 +23,7 @@ Cara mencoba:
 
 Catatan:
 - Audio browser memerlukan interaksi pertama pengguna; bunyi pembuka dipicu pada sentuhan pertama karena pembatasan autoplay Android/Chrome.
-- Aplikasi tidak menggunakan login, database, backend, atau riwayat transaksi permanen. Pesanan aktif berada di memori halaman.
+- Aplikasi tidak menggunakan login, database, atau backend. Rekap harian disimpan di browser HP ini saja. Pesanan aktif berada di memori halaman.
 - Membuka file HTML langsung tidak mengaktifkan service worker; hosting HTTPS diperlukan untuk PWA/offline.
+
+Pembaruan 22-12-2026: suara lebih keras dan berbeda tiap tombol, ringkasan gaya nota, cap LUNAS, angka jumlah, usap pesanan ke kiri untuk hapus, rekap harian. Rumus harga tidak diubah.
