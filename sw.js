@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cakdull-calculator-menu-audio-repair-20261215';
+const CACHE_NAME = 'cakdull-calculator-final-20261223';
 const APP_FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', event => {
