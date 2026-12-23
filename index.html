@@ -20,10 +20,26 @@
     .intro-screen{position:fixed;inset:0;z-index:20;background:radial-gradient(circle at 50% 42%,#28513f,#0F2A24 68%);display:grid;place-items:center;transition:opacity .55s,visibility .55s}.intro-screen.hide{opacity:0;visibility:hidden;pointer-events:none}.intro-mark{width:74px;height:74px;border-radius:23px;border:1px solid #89C76B66;background:#173B32;display:grid;place-items:center;color:#89C76B;font-size:32px;font-weight:900;box-shadow:0 0 42px #89C76B22;animation:markPulse 1.15s ease-in-out infinite alternate}.intro-copy{text-align:center;margin-top:16px;font-weight:850;letter-spacing:.13em}.intro-copy small{display:block;color:var(--muted);font-size:9px;letter-spacing:.2em;margin-top:7px}@keyframes markPulse{from{transform:scale(.94);box-shadow:0 0 18px #89C76B18}to{transform:scale(1.04);box-shadow:0 0 38px #89C76B38}}
     .menu-btn.bump{animation:tapBump .22s ease}@keyframes tapBump{50%{transform:scale(.965);filter:brightness(1.2)}}
     @media(min-width:600px){.menu-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.app{padding-top:24px}.summary{padding:22px}.orders,.payment{padding:17px}}
-  </style>
+    .orders{background:#f6f0dc;color:#22332c;border:0;border-radius:4px 4px 0 0;position:relative;margin-bottom:12px;font-family:ui-monospace,Menlo,monospace}
+    .orders::after{content:"";position:absolute;left:0;right:0;top:100%;height:9px;background:linear-gradient(135deg,#f6f0dc 50%,transparent 50%) 0 0/14px 100%,linear-gradient(225deg,#f6f0dc 50%,transparent 50%) 0 0/14px 100%}
+    .orders .order-detail,.orders .empty{color:#596860}.orders .order-row{border-bottom:1px dashed #22332c44;touch-action:pan-y;user-select:none}.orders .qty-btn{background:#dfe8cf;color:#1d4a2c}.orders .remove{color:#a33a30}
+    .menu-heading{background:#f4c738;color:#14332a;border-radius:8px;padding:8px 12px;border-bottom:4px solid #c9372c}.menu-heading h2{font-size:15px;font-weight:900}.menu-heading span{color:#14332a}
+    .menu-btn{position:relative}.menu-btn[data-qty]{border-color:var(--accent)}.menu-btn[data-qty]::after{content:attr(data-qty);position:absolute;top:8px;right:8px;background:#f4c738;color:#14332a;font-weight:900;font-size:13px;border-radius:99px;padding:3px 9px}
+    .recap{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;font-size:13px}.omzet{font-size:28px;font-weight:900;color:var(--accent)}
+    .stamp{position:fixed;left:50%;top:42%;z-index:15;pointer-events:none;opacity:0;font-size:52px;font-weight:900;color:#ff6b5e;border:6px double #ff6b5e;border-radius:12px;padding:6px 22px;background:#0F2A24e6}
+    .stamp.show{animation:stamp 1.3s ease forwards}@keyframes stamp{0%{opacity:0;transform:translate(-50%,-50%) rotate(-12deg) scale(2)}18%,75%{opacity:1;transform:translate(-50%,-50%) rotate(-12deg) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) rotate(-12deg)}}
+    .menu-btn{display:flex;flex-direction:column;align-items:center;text-align:center;padding:30px 8px 16px;min-height:0;gap:4px}
+    .menu-name,.menu-name{margin:0}
+    .menu-btn:last-child:nth-child(odd){grid-column:1/-1}
+  .menu-grid .menu-btn .menu-name,.menu-btn .menu-name{font-size:21px;font-weight:800;line-height:1.25}
+.menu-btn .menu-name~*{font-size:19px;font-weight:800}
+.menu-heading{background:#21493d;color:#e4efe6;border-bottom:3px solid #6fa287}.menu-heading h2,.menu-heading span{color:#e4efe6}
+.menu-btn[data-qty]::after{background:#a9cdb6;color:#10291f}
+</style>
 </head>
 <body><div class="intro-screen" id="introScreen"><div><div class="intro-mark">CD</div><div class="intro-copy">WARUNG CAK DULL<small>CALCULATOR DAGANGAN</small></div></div></div><main class="app">
-  <header><div><div class="brand">WARUNG CAK DULL</div><div class="sub">CALCULATOR DAGANGAN</div></div><div class="head-actions"><button class="small-btn" id="undoBtn">↶ Undo</button><button class="small-btn" id="resetBtn">Reset</button></div></header>
+  <header><div><div class="brand">WARUNG CAK DULL</div><div class="sub">CALCULATOR DAGANGAN</div></div><div class="head-actions"><button class="small-btn" id="recapBtn">Rekap</button><button class="small-btn" id="undoBtn">↶ Undo</button><button class="small-btn" id="resetBtn">Reset</button></div></header>
+  <section class="recap" id="recap" hidden></section>
   <section class="summary"><div class="eyebrow">TOTAL PESANAN</div><div class="total" id="total">Rp0</div><div class="summary-row"><div class="count" id="itemCount">Belum ada pesanan</div><div class="summary-tools"><button class="tool" id="clearBtn">Hapus pesanan</button></div></div></section>
   <section class="orders"><div class="section-title"><span>RINGKASAN PESANAN</span><span id="orderKinds">0 menu</span></div><div id="orderList" class="empty">Pilih menu di bawah untuk mulai menghitung</div></section>
   <section class="menu-section"><div class="menu-heading"><h2>PAKET NASI</h2><span>Ketuk untuk menambah</span></div><div class="menu-grid" id="rice"></div></section>
@@ -35,7 +51,7 @@
     <div class="status" id="status">Pilih nominal pembayaran atau UANG PAS.</div>
     <div class="bottom-actions"><button class="cash-exact" id="exactBtn" disabled>UANG PAS</button><button class="finish" id="finishBtn" disabled>SELESAI</button></div>
   </section>
-</main><div class="toast" id="toast"></div>
+</main><div class="toast" id="toast"></div><div class="stamp" id="stamp" aria-hidden="true">LUNAS</div>
 <script>
 const menus={rice:[['Nasi Bebek',20000],['Nasi Ayam Paha',18000],['Nasi Ayam Dada',20000],['Nasi Setengah',4000],['Nasi',6000]],side:[['Bebek',15000],['Ayam Paha',13000],['Ayam Dada',15000],['Hati Ampela',8000],['Kepala Bebek',8000],['Tahu',3000],['Tempe',2000]],drink:[['Es Jeruk',5000],['Es Teh (Gelas)',3000],['Es Teh Besar',5000]]};
 const state={orders:new Map(),received:null,undo:[]};const $=id=>document.getElementById(id);const rupiah=n=>'Rp'+Math.max(0,n).toLocaleString('id-ID');
@@ -43,27 +59,55 @@ const sideNames=new Set(menus.side.map(x=>x[0]));
 function effectivePrice(name,x){if(name==='Nasi'&&[...state.orders.keys()].some(n=>sideNames.has(n)))return 5000;return x.price}
 const total=()=>[...state.orders.entries()].reduce((s,[n,x])=>s+effectivePrice(n,x)*x.qty,0);const count=()=>[...state.orders.values()].reduce((s,x)=>s+x.qty,0);
 let audioCtx=null,audioReady=false,introSoundPlayed=false;
-function playTone(freq,duration=.09,type='sine',volume=.035,delay=0){if(!audioCtx)return;const now=audioCtx.currentTime+delay,osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type=type;osc.frequency.setValueAtTime(freq,now);gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(volume,now+.012);gain.gain.exponentialRampToValueAtTime(.0001,now+duration);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now);osc.stop(now+duration+.02)}
-function playSound(kind){if(!audioCtx)return;const patterns={add:[[660,.07],[880,.09]],plus:[[740,.06],[990,.07]],minus:[[520,.08],[390,.08]],remove:[[420,.07],[300,.1]],payment:[[660,.08],[790,.08],[990,.11]],finish:[[523,.1],[659,.1],[784,.16]],undo:[[600,.07],[480,.09]],reset:[[390,.08],[330,.1]],open:[[523,.11],[659,.11],[784,.16]]};(patterns[kind]||[[560,.07]]).forEach((v,i)=>playTone(v[0],v[1],'sine',.028,i*.075))}
+let master=null;
+function out(){if(!master){master=audioCtx.createDynamicsCompressor();master.connect(audioCtx.destination)}return master}
+function tone(f,d=.1,type='triangle',vol=.34,delay=0,end=f){const t=audioCtx.currentTime+delay,o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(end,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(out());o.start(t);o.stop(t+d+.02)}
+function swish(d=.18,from=3500,to=500,vol=.5){const t=audioCtx.currentTime,n=Math.floor(audioCtx.sampleRate*d),buf=audioCtx.createBuffer(1,n,audioCtx.sampleRate),data=buf.getChannelData(0);for(let i=0;i<n;i++)data[i]=(Math.random()*2-1)*(1-i/n);const src=audioCtx.createBufferSource(),f=audioCtx.createBiquadFilter(),g=audioCtx.createGain();src.buffer=buf;f.type='bandpass';f.frequency.setValueAtTime(from,t);f.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.value=vol;src.connect(f);f.connect(g);g.connect(out());src.start(t)}
+const sounds={
+rice:()=>{tone(220,.08,'square',.22);tone(880,.14,'triangle',.34,.05)},
+side:()=>{swish(.07,2800,1800,.8);tone(520,.07,'square',.2,.02)},
+drink:()=>{tone(380,.14,'sine',.5,0,1100)},
+plus:()=>{tone(740,.07);tone(1110,.09,'triangle',.34,.06)},
+minus:()=>{tone(620,.07);tone(390,.1,'triangle',.34,.06)},
+remove:()=>{swish(.22,2500,250,.6)},
+payment:()=>{[1760,2350,1976].forEach((f,i)=>tone(f,.07,'square',.18,i*.05))},
+exact:()=>{tone(1320,.12);tone(1320,.18,'triangle',.34,.14)},
+finish:()=>{swish(.08,5000,3000,.6);tone(1568,.1,'square',.22,.07);tone(2093,.45,'triangle',.4,.16)},
+undo:()=>{tone(900,.18,'triangle',.34,0,300)},
+reset:()=>{tone(300,.35,'square',.2,0,110)},
+open:()=>{[523,659,784].forEach((f,i)=>tone(f,.13,'triangle',.3,i*.09))}};
+function playSound(kind){if(!audioCtx||!sounds[kind])return;sounds[kind]()}
 function unlockAudio(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audioCtx=audioCtx||new AC();if(audioCtx.state==='suspended')audioCtx.resume();if(!introSoundPlayed){introSoundPlayed=true;playSound('open')}}catch(e){}}
-document.addEventListener('pointerdown',unlockAudio,{once:true});
+document.addEventListener('pointerdown',unlockAudio,true);
 window.addEventListener('load',()=>{setTimeout(()=>{$('introScreen')?.classList.add('hide')},1050)});
 function snapshot(){state.undo.push({orders:[...state.orders.entries()].map(([k,v])=>[k,{...v}]),received:state.received});if(state.undo.length>30)state.undo.shift()}
-function add(name,price){snapshot();let x=state.orders.get(name);if(x)x.qty++;else state.orders.set(name,{price,qty:1});state.received=null;render();if(navigator.vibrate)navigator.vibrate(12);playSound('add')}
+function add(name,price){snapshot();let x=state.orders.get(name);if(x)x.qty++;else state.orders.set(name,{price,qty:1});state.received=null;render();if(navigator.vibrate)navigator.vibrate(12);playSound(sideNames.has(name)?'side':menus.drink.some(d=>d[0]===name)?'drink':'rice')}
 function changeQty(name,delta){let x=state.orders.get(name);if(!x)return;snapshot();x.qty+=delta;if(x.qty<=0)state.orders.delete(name);state.received=null;render();playSound(delta>0?'plus':'minus')}
 function removeItem(name){if(!state.orders.has(name))return;snapshot();state.orders.delete(name);state.received=null;render();playSound('remove')}
-function setPayment(amount){if(!count())return;state.received=amount;renderPayment();playSound('payment')}
+function setPayment(amount){if(!count())return;state.received=amount;renderPayment();playSound(amount===total()?'exact':'payment')}
 function suggestionsFor(t){if(!t)return[];const first=Math.ceil(t/5000)*5000;let a=[];for(let i=0;i<5;i++)a.push(first+i*5000);[50000,100000,150000,200000].forEach(n=>{if(n>=t)a.push(n)});return [...new Set(a)].sort((a,b)=>a-b).slice(0,7)}
 function renderMenus(){Object.entries(menus).forEach(([id,items])=>{$(id).innerHTML=items.map(([name,price])=>`<button class="menu-btn" data-name="${name}" data-price="${price}"><span class="menu-name">${name}</span><span class="menu-price">${rupiah(price)}</span></button>`).join('')})}
-function renderOrders(){const arr=[...state.orders.entries()];$('orderKinds').textContent=arr.length+' menu';$('itemCount').textContent=count()?count()+' item pesanan':'Belum ada pesanan';if(!arr.length){$('orderList').className='empty';$('orderList').textContent='Pilih menu di bawah untuk mulai menghitung';return}$('orderList').className='';$('orderList').innerHTML=arr.map(([name,x])=>`<div class="order-row"><div><div class="order-name">${name}</div><div class="order-detail">${rupiah(effectivePrice(name,x))} × ${x.qty}</div><div class="qty-controls"><button class="qty-btn" data-action="minus" data-name="${name}" aria-label="Kurangi ${name}">−</button><span class="qty">${x.qty}</span><button class="qty-btn" data-action="plus" data-name="${name}" aria-label="Tambah ${name}">+</button><button class="remove" data-action="remove" data-name="${name}">Hapus</button></div></div><div class="order-price">${rupiah(x.price*x.qty)}</div></div>`).join('')}
+function renderOrders(){const arr=[...state.orders.entries()];$('orderKinds').textContent=arr.length+' menu';$('itemCount').textContent=count()?count()+' item pesanan':'Belum ada pesanan';if(!arr.length){$('orderList').className='empty';$('orderList').textContent='Pilih menu di bawah untuk mulai menghitung';return}$('orderList').className='';$('orderList').innerHTML=arr.map(([name,x])=>`<div class="order-row" data-row="${name}"><div><div class="order-name">${name}</div><div class="order-detail">${rupiah(effectivePrice(name,x))} × ${x.qty}</div><div class="qty-controls"><button class="qty-btn" data-action="minus" data-name="${name}" aria-label="Kurangi ${name}">−</button><span class="qty">${x.qty}</span><button class="qty-btn" data-action="plus" data-name="${name}" aria-label="Tambah ${name}">+</button><button class="remove" data-action="remove" data-name="${name}">Hapus</button></div></div><div class="order-price">${rupiah(x.price*x.qty)}</div></div>`).join('')}
 function renderPayment(){let t=total(),arr=suggestionsFor(t);$('payTotal').textContent='Total '+rupiah(t);$('suggestions').innerHTML=t?arr.map(n=>`<button class="pay-choice ${state.received===n?'selected':''}" data-pay="${n}"><strong>${rupiah(n)}</strong><small>Kembali ${rupiah(n-t)}</small></button>`).join(''):'<div class="empty" style="grid-column:1/-1">Pilihan pembayaran muncul setelah ada pesanan</div>';$('received').textContent=state.received===null?'—':rupiah(state.received);$('change').textContent=state.received===null?'—':rupiah(Math.max(0,state.received-t));let status=$('status');status.className='status';if(!t)status.textContent='Pilih nominal pembayaran atau UANG PAS.';else if(state.received===null)status.textContent='Pilih nominal pembayaran atau UANG PAS.';else if(state.received<t){status.textContent='UANG KURANG '+rupiah(t-state.received);status.classList.add('bad')}else if(state.received===t){status.textContent='UANG PAS · Pembayaran lunas.';status.classList.add('good')}else{status.textContent='PEMBAYARAN LUNAS · Kembalian siap diberikan.';status.classList.add('good')}$('exactBtn').disabled=!t;$('finishBtn').disabled=!t||state.received===null||state.received<t}
-function render(){ $('total').textContent=rupiah(total());renderOrders();renderPayment()}
+function render(){ $('total').textContent=rupiah(total());renderOrders();renderPayment();renderBadges()}
 function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1700)}
 function clearAll(){state.orders.clear();state.received=null;$('manualAmount').value='';render()}
 function undo(){let s=state.undo.pop();if(!s){toast('Belum ada tindakan untuk dibatalkan');return}state.orders=new Map(s.orders);state.received=s.received;render();playSound('undo');toast('Perubahan terakhir dibatalkan')}
 function parseAmount(v){return Number(String(v).replace(/[^0-9]/g,''))||0}
+function renderBadges(){document.querySelectorAll('.menu-btn').forEach(b=>{const x=state.orders.get(b.dataset.name);if(x)b.dataset.qty='×'+x.qty;else delete b.dataset.qty})}
+const dayKey=()=>'cakdull-rekap-'+new Date().toLocaleDateString('sv');
+function readRecap(){try{return JSON.parse(localStorage.getItem(dayKey()))||{omzet:0,trx:0,items:{}}}catch(e){return{omzet:0,trx:0,items:{}}}}
+function saveSale(){const r=readRecap();r.omzet+=total();r.trx++;state.orders.forEach((x,n)=>r.items[n]=(r.items[n]||0)+x.qty);try{localStorage.setItem(dayKey(),JSON.stringify(r))}catch(e){toast('Rekap gagal disimpan')}showRecap()}
+function showRecap(){const r=readRecap(),top=Object.entries(r.items).sort((a,b)=>b[1]-a[1]);$('recap').innerHTML=`<b>REKAP HARI INI</b><div class="omzet">${rupiah(r.omzet)}</div><div>${r.trx} transaksi</div>`+(top.length?'<ol>'+top.map(([n,q])=>`<li>${n}: ${q}</li>`).join('')+'</ol>':'<p>Belum ada penjualan.</p>')}
+function stamp(){const e=$('stamp');e.classList.remove('show');void e.offsetWidth;e.classList.add('show')}
+let drag=null;
+document.addEventListener('pointerdown',e=>{const r=e.target.closest('.order-row');if(r&&!e.target.closest('button'))drag={r,x:e.clientX,dx:0}});
+document.addEventListener('pointermove',e=>{if(!drag)return;drag.dx=Math.min(0,e.clientX-drag.x);drag.r.style.transform=`translateX(${drag.dx}px)`});
+function endDrag(e){if(!drag)return;const{r,dx}=drag;drag=null;r.style.transform='';if(e.type==='pointerup'&&dx<-90)removeItem(r.dataset.row)}
+document.addEventListener('pointerup',endDrag);document.addEventListener('pointercancel',endDrag);
+$('recapBtn').addEventListener('click',()=>{showRecap();$('recap').hidden=!$('recap').hidden});
 renderMenus();render();
 document.addEventListener('click',e=>{let m=e.target.closest('.menu-btn');if(m){m.classList.remove('bump');void m.offsetWidth;m.classList.add('bump');add(m.dataset.name,Number(m.dataset.price));return}let q=e.target.closest('[data-action]');if(q){let n=q.dataset.name,a=q.dataset.action;if(a==='plus')changeQty(n,1);if(a==='minus')changeQty(n,-1);if(a==='remove')removeItem(n);return}let p=e.target.closest('[data-pay]');if(p)setPayment(Number(p.dataset.pay))});
-$('exactBtn').addEventListener('click',()=>setPayment(total()));$('applyManual').addEventListener('click',()=>{let n=parseAmount($('manualAmount').value);if(!n){toast('Masukkan nominal pembayaran');return}setPayment(n)});$('manualAmount').addEventListener('keydown',e=>{if(e.key==='Enter')$('applyManual').click()});$('undoBtn').addEventListener('click',undo);$('resetBtn').addEventListener('click',()=>{if(!count()){toast('Kalkulator sudah kosong');return}if(confirm('Hapus seluruh pesanan dan pembayaran?')){snapshot();clearAll();playSound('reset');toast('Kalkulator direset')}});$('clearBtn').addEventListener('click',()=>{if(!count())return;if(confirm('Hapus seluruh pesanan?')){snapshot();clearAll();playSound('reset')}});$('finishBtn').addEventListener('click',()=>{if(state.received===null||state.received<total())return;const c=state.received-total();toast(c?'Pembayaran selesai · Kembalian '+rupiah(c):'Pembayaran selesai · Uang pas');state.undo=[];clearAll();playSound('finish')});
+$('exactBtn').addEventListener('click',()=>setPayment(total()));$('applyManual').addEventListener('click',()=>{let n=parseAmount($('manualAmount').value);if(!n){toast('Masukkan nominal pembayaran');return}setPayment(n)});$('manualAmount').addEventListener('keydown',e=>{if(e.key==='Enter')$('applyManual').click()});$('undoBtn').addEventListener('click',undo);$('resetBtn').addEventListener('click',()=>{if(!count()){toast('Kalkulator sudah kosong');return}if(confirm('Hapus seluruh pesanan dan pembayaran?')){snapshot();clearAll();playSound('reset');toast('Kalkulator direset')}});$('clearBtn').addEventListener('click',()=>{if(!count())return;if(confirm('Hapus seluruh pesanan?')){snapshot();clearAll();playSound('reset')}});$('finishBtn').addEventListener('click',()=>{if(state.received===null||state.received<total())return;const c=state.received-total();toast(c?'Pembayaran selesai · Kembalian '+rupiah(c):'Pembayaran selesai · Uang pas');saveSale();state.undo=[];clearAll();playSound('finish');stamp();if(navigator.vibrate)navigator.vibrate([40,60,40])});
 if('serviceWorker'in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
 </script></body></html>
