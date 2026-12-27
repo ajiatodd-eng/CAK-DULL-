@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cakdull-calculator-final-20261223';
+const CACHE_NAME = 'cakdull-calculator-lengkap-20261227';
 const APP_FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', event => {
